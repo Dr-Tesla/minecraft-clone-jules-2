@@ -28,6 +28,7 @@ func generate_chunk():
 	var mat = StandardMaterial3D.new()
 	mat.albedo_color = Color(0.2, 0.8, 0.2) # Grass green
 	mat.roughness = 1.0
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	st.set_material(mat)
 	
 	for x in range(CHUNK_SIZE):
@@ -78,16 +79,16 @@ func create_block(x, y, z, st):
 		st.set_uv(Vector2(0, 0))
 		st.add_vertex(Vector3(0, 0, 1) + offset)
 		st.set_uv(Vector2(0, 1))
-		st.add_vertex(Vector3(0, 0, 0) + offset)
-		st.set_uv(Vector2(1, 1))
 		st.add_vertex(Vector3(1, 0, 0) + offset)
+		st.set_uv(Vector2(1, 1))
+		st.add_vertex(Vector3(0, 0, 0) + offset)
 		
 		st.set_uv(Vector2(0, 0))
 		st.add_vertex(Vector3(0, 0, 1) + offset)
 		st.set_uv(Vector2(1, 1))
-		st.add_vertex(Vector3(1, 0, 0) + offset)
-		st.set_uv(Vector2(1, 0))
 		st.add_vertex(Vector3(1, 0, 1) + offset)
+		st.set_uv(Vector2(1, 0))
+		st.add_vertex(Vector3(1, 0, 0) + offset)
 
 	# Left
 	if not should_place_block_local(x - 1, y, z):
